@@ -74,7 +74,7 @@ const NAV = [
 export const Header: FC<{ path?: string }> = ({ path }) => {
   return (
     <header class="header">
-      <a href="/" class="brand" aria-label="Home">
+      <a href="#navigation" class="brand" aria-label="Menu">
         <span class="logo"></span>
       </a>
       <nav class="header-nav" aria-label="Main">
