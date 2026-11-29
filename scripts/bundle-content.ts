@@ -28,6 +28,7 @@ function processMarkdownFile(filePath: string, slug: string): PageData {
     yearsLabel: data.yearsLabel || undefined,
     license: data.license || undefined,
     source: data.source || undefined,
+    website: data.website || undefined,
     content,
     html: marked(content) as string,
   };

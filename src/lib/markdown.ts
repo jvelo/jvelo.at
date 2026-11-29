@@ -41,6 +41,7 @@ export function getPageBySlug(slug: string): PageData | null {
       yearsLabel: data.yearsLabel,
       license: data.license,
       source: data.source,
+      website: data.website,
       content,
       html: marked(content) as string,
     };

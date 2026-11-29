@@ -3,8 +3,8 @@ import { Layout } from './Layout';
 import { extractToc, addHeadingIds } from '../lib/html';
 import type { PageData } from '../types';
 
-const ProjectMeta: FC<{ technologies?: string[]; years?: string; yearsLabel?: string; license?: string; source?: string }> = ({ technologies, years, yearsLabel, license, source }) => {
-  if (!technologies?.length && !years && !license && !source) return null;
+const ProjectMeta: FC<{ technologies?: string[]; years?: string; yearsLabel?: string; license?: string; source?: string; website?: string }> = ({ technologies, years, yearsLabel, license, source, website }) => {
+  if (!technologies?.length && !years && !license && !source && !website) return null;
   return (
     <>
       {technologies && technologies.length > 0 && (
@@ -29,6 +29,12 @@ const ProjectMeta: FC<{ technologies?: string[]; years?: string; yearsLabel?: st
           <p class="aside-meta">{license}</p>
         </section>
       )}
+      {website && (
+        <section class="aside-section">
+          <h2 class="aside-heading">Website</h2>
+          <p class="aside-meta"><a href={website} class="aside-link">{new URL(website).host}</a></p>
+        </section>
+      )}
       {source && (
         <section class="aside-section">
           <h2 class="aside-heading">Source</h2>
@@ -42,7 +48,7 @@ const ProjectMeta: FC<{ technologies?: string[]; years?: string; yearsLabel?: st
 export const WorkPage: FC<{ page: PageData; turnstileSiteKey?: string }> = ({ page, turnstileSiteKey }) => {
   const html = addHeadingIds(page.html);
   const toc = extractToc(html);
-  const hasMeta = !!(page.technologies?.length || page.years || page.license || page.source);
+  const hasMeta = !!(page.technologies?.length || page.years || page.license || page.source || page.website);
 
   return (
     <Layout title={page.title} description={page.description} image={`/og/${page.slug}.png`} path={`/${page.slug}`} turnstileSiteKey={turnstileSiteKey}>
@@ -63,7 +69,7 @@ export const WorkPage: FC<{ page: PageData; turnstileSiteKey?: string }> = ({ pa
             )}
             {hasMeta && (
               <div class="project-meta-mobile">
-                <ProjectMeta technologies={page.technologies} years={page.years} yearsLabel={page.yearsLabel} license={page.license} source={page.source} />
+                <ProjectMeta technologies={page.technologies} years={page.years} yearsLabel={page.yearsLabel} license={page.license} source={page.source} website={page.website} />
               </div>
             )}
             <div class="project-body" dangerouslySetInnerHTML={{ __html: html }}></div>
@@ -84,7 +90,7 @@ export const WorkPage: FC<{ page: PageData; turnstileSiteKey?: string }> = ({ pa
               </section>
             )}
             {hasMeta && <hr class="aside-divider" />}
-            <ProjectMeta technologies={page.technologies} years={page.years} yearsLabel={page.yearsLabel} license={page.license} source={page.source} />
+            <ProjectMeta technologies={page.technologies} years={page.years} yearsLabel={page.yearsLabel} license={page.license} source={page.source} website={page.website} />
           </aside>
         </div>
       </article>

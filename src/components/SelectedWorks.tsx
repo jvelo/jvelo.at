@@ -40,9 +40,8 @@ const projects: Project[] = [
   },
   {
     title: "Typebar",
-    description: "A rich-text editor framework that stays fast on novel-length documents.",
-    image: "/images/typebar",
-    imagePosition: "top",
+    description: "A rich text engine for web and native editing experiences, fast on million-word documents.",
+    image: "/images/typebar-card",
     link: "/typebar"
   },
   {

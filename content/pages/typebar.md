@@ -1,17 +1,19 @@
 ---
 title: Typebar
 type: work
-subtitle: A text editor framework built on HTML canvas.
-description: A rich-text editor framework for building delightful writing experiences. Built on the HTML canvas element, written in TypeScript with zero dependencies.
-image: /images/typebar.png
-badge: private beta
+subtitle: A rich text engine for web and native editing experiences.
+description: A rich text engine for building web and native editing experiences. It handles its own layout and stays fast on documents of millions of words. Written in TypeScript, with no runtime dependencies.
+image: /images/typebar-hero.png
+badge: closed beta
 technologies:
   - TypeScript
   - Canvas API
+  - DOM
   - Yjs
   - CRDT
 years: 2025–present
 license: Commercial
+website: https://typebar.xyz
 ---
 
 I designed and built Typebar, a text editing engine for custom writing experiences. It gives applications full control over layout and rendering, and stays fast on documents containing millions of words.
@@ -23,9 +25,13 @@ text input out of the box, but it also means working within behaviour designed f
 than applications where editing is central.
 
 Typebar takes a different route. It is a TypeScript editing engine with its own document model,
-layout, selection, and rendering pipeline, drawn entirely on an HTML canvas. That makes room for
-experiences such as a typewriter mode that anchors the active line, effects and decorations applied
-directly to text and embedded objects, or multiple editable areas inside a larger spatial canvas.
+layout, selection, and rendering pipeline. That makes room for experiences such as a typewriter
+mode that anchors the active line, effects and decorations applied directly to text and embedded
+objects, or multiple editable areas inside a larger spatial canvas.
+
+The engine does not depend on the browser to show text. Its core has no canvas or DOM code.
+Typebar draws on an HTML canvas by default, and an experimental renderer shows the same layout
+as DOM elements. The same separation leaves room for native renderers.
 
 Owning the editing surface also avoids maintaining thousands of DOM nodes as documents grow.
 Its extensible block types, marks, views, and effects allow the same foundation to support
@@ -33,7 +39,7 @@ different kinds of editor.
 
 <figure>
 <img src="/images/typebar-savannah.png" alt="Typebar used in a desktop Writer application" />
-<figcaption>Typebar used in a Savannah, a desktop Writer application</figcaption>
+<figcaption>Typebar in Savannah, a desktop writing application</figcaption>
 </figure>
 
 ## Architecture
@@ -71,5 +77,6 @@ uses a CRDT to preserve concurrent text edits and let clients converge after wor
 
 ## Status
 
-Typebar is currently in beta. If you are interested in learning more or integrating it into your
-own application, [get in touch](#contact).
+Typebar is in closed beta. The first public release is planned for 2027. You can join the beta
+at [typebar.xyz](https://typebar.xyz), or [get in touch](#contact) to talk about integrating it
+into your own application.

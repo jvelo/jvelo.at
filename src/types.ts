@@ -80,6 +80,8 @@ export interface PageData {
   yearsLabel?: string;
   license?: string;
   source?: string;
+  /** Public website of the work, shown by its host name. */
+  website?: string;
   content: string;
   html: string;
 }
